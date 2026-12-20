@@ -117,6 +117,8 @@ export const ASSESSMENT_SECTIONS: AssessmentSection[] = [
         sheetLabel: "How is the treading condition of the tyres?",
         guideline:
           "Check the tyre thoroughly by inspecting the tread depth. Spin the wheel slowly and check for cuts, splits, bulges, or worn fabric.",
+        // "Are there any cuts?": No cuts is the good answer.
+        expected: "No",
       },
       {
         id: "speedometer",
@@ -174,6 +176,8 @@ export const ASSESSMENT_SECTIONS: AssessmentSection[] = [
         sheetLabel: "How is the seat condition of the vehicle? Is there any damage/cuts?",
         guideline:
           "Check the seat condition by gently pressing the seat, highlight if the seat is hard or worn out. Seat assembly should be soft and comfortable to avoid back aches of a rider. Check for any cuts or damages.",
+        // "Is there any damage/cuts?": no damage is the good answer.
+        expected: "No",
       },
       {
         id: "stands",
@@ -445,5 +449,5 @@ export const VEHICLE_EMAIL_COLUMNS: { label: string; sheetLabel: string }[] = [
   ...VEHICLE_COLUMNS.secondary,
 ];
 
-/** Sheet headings of the questions whose "all good" answer is No (e.g. "Is the rider sleepy?"). */
+/** Sheet headings of the questions whose "all good" answer is No (e.g. "Is the rider sleepy?", "Are there any cuts?"). */
 export const EXPECTED_NO_LABELS: string[] = ASSESSMENT_SECTIONS.flatMap((s) => s.questions.filter((q) => q.expected === "No").map((q) => q.sheetLabel));

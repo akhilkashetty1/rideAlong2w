@@ -35,7 +35,7 @@ At the client's request nothing is pre-filled (`FORM_META.prefillExpectedAnswers
   Emission)". Answering **Yes** opens two required date pickers, *Driving licence valid till* and *Insurance valid
   till* (`followUp` on the question in `lib/form-content.ts`); a date in the past is refused with "If the document has
   expired, answer No". Dates show on the review and PDF.
-- Flagged answers (anything but the expected one: **No** normally, **Yes** for "sleepy" and "mobile phone") show red
+- Flagged answers (anything but the expected one: **Yes** normally, **No** for "sleepy", "mobile phone", tyre cuts and seat damage; set per question with `expected` in `lib/form-content.ts`) show red
   on the question, the road, the review and the lamps.
 
 ## Closing the form from the hub
